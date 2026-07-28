@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technical Diving Indonesia | Blue Marlin Dive - Gili Trawangan</title>
+<meta name="description" content="Technical and nitrox diving training in Indonesia with Blue Marlin Dive, a PADI 5 Star IDC Center on Gili Trawangan led by experienced PADI Course Directors and technical instructors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --carbon:#0D0F12;
+    --carbon-panel:#16191D;
+    --carbon-panel-2:#1D2126;
+    --cyan:#2DD4BF;
+    --cyan-bright:#5EEAD4;
+    --amber:#FF9F1C;
+    --fog:#C9D1D9;
+    --fog-dim:#8A939C;
+    --white:#FFFFFF;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--carbon);
+    color:var(--fog);
+    font-family:'Inter', sans-serif;
+    line-height:1.7;
+  }
+
+  h1,h2,h3{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--white);
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  .label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--cyan);
+  }
+
+  a{ color:var(--cyan); }
+  img{max-width:100%;display:block;}
+
+  .grid-bg{
+    background-image:
+      linear-gradient(rgba(45,212,191,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45,212,191,0.06) 1px, transparent 1px);
+    background-size:44px 44px;
+  }
+
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(13,15,18,0.9);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(45,212,191,0.15);
+  }
+  .nav-wrap{
+    max-width:1200px;
+    margin:0 auto;
+    padding:20px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-family:'JetBrains Mono', monospace;
+    font-weight:600;
+    font-size:1.05rem;
+    color:var(--white);
+  }
+  .brand .ring{
+    width:30px;height:30px;
+    border-radius:50%;
+    border:2px solid var(--cyan);
+    position:relative;
+  }
+  .brand .ring::after{
+    content:"";
+    position:absolute;
+    inset:6px;
+    border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 10px var(--cyan);
+  }
+  nav ul{ list-style:none; display:flex; gap:32px; }
+  nav a{
+    color:var(--fog);
+    text-decoration:none;
+    font-size:0.85rem;
+    font-family:'JetBrains Mono', monospace;
+  }
+  nav a:hover{ color:var(--cyan); }
+  @media (max-width:780px){ nav ul{display:none;} }
+
+  .hero{
+    padding:100px 24px 0;
+    max-width:1200px;
+    margin:0 auto;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:56px;
+    align-items:center;
+  }
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+
+  .hero h1{
+    margin-top:20px;
+    font-size:clamp(2rem,4.6vw,3.2rem);
+    line-height:1.18;
+  }
+  .hero h1 .accent{ color:var(--cyan); }
+  .hero p.lead{
+    margin-top:22px;
+    max-width:480px;
+    color:var(--fog-dim);
+    font-size:1.02rem;
+  }
+  .hero-ctas{ margin-top:32px; display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-block;
+    padding:14px 28px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.85rem;
+    text-decoration:none;
+    border-radius:4px;
+    transition:transform 0.15s, box-shadow 0.2s;
+  }
+  .btn-cyan{ background:var(--cyan); color:var(--carbon); font-weight:600; }
+  .btn-cyan:hover{ box-shadow:0 0 24px rgba(45,212,191,0.4); transform:translateY(-2px); }
+  .btn-outline{ border:1px solid rgba(255,255,255,0.25); color:var(--fog); }
+  .btn-outline:hover{ border-color:var(--cyan); color:var(--cyan); }
+
+  .hud{
+    position:relative;
+    width:100%;
+    aspect-ratio:1/1;
+    max-width:400px;
+    margin:0 auto;
+  }
+  .hud-ring{
+    position:absolute;
+    border-radius:50%;
+    border:1.5px solid rgba(45,212,191,0.25);
+  }
+  .hud-readout{
+    position:absolute;
+    background:var(--carbon-panel);
+    border:1px solid rgba(45,212,191,0.3);
+    border-radius:8px;
+    padding:12px 16px;
+    font-family:'JetBrains Mono', monospace;
+  }
+  .hud-readout .l{ font-size:0.62rem; color:var(--fog-dim); letter-spacing:0.08em; text-transform:uppercase; }
+  .hud-readout .v{ font-size:1.15rem; color:var(--cyan-bright); margin-top:4px; }
+
+  .spec-strip{
+    margin-top:70px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-top:1px solid rgba(255,255,255,0.08);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .spec{
+    padding:24px 20px;
+    border-right:1px solid rgba(255,255,255,0.08);
+  }
+  .spec:last-child{ border-right:none; }
+  .spec .val{ font-family:'JetBrains Mono', monospace; font-size:1.3rem; color:var(--cyan-bright); margin-top:6px; }
+  @media (max-width:760px){ .spec-strip{grid-template-columns:repeat(2,1fr);} }
+
+  section{ padding:92px 24px; }
+  .wrap{ max-width:1200px; margin:0 auto; }
+  .section-head{ max-width:660px; }
+  .section-head .label{ margin-bottom:14px; }
+  section h2{ font-size:clamp(1.7rem,3.2vw,2.3rem); }
+  .section-intro{ margin-top:16px; color:var(--fog-dim); }
+
+  .why-grid{
+    margin-top:48px;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:50px;
+  }
+  @media (max-width:880px){ .why-grid{grid-template-columns:1fr;} }
+  .why-grid p{ color:var(--fog-dim); margin-bottom:18px; }
+
+  .link-note{
+    margin-top:6px;
+    padding:22px 24px;
+    background:var(--carbon-panel);
+    border-left:3px solid var(--cyan);
+    border-radius:0 6px 6px 0;
+    font-size:0.95rem;
+    color:var(--fog);
+  }
+  .link-note a{ font-weight:600; }
+
+  .side-panel{
+    background:var(--carbon-panel);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:10px;
+    padding:30px;
+  }
+  .side-panel h3{ font-size:1.05rem; color:var(--cyan-bright); }
+  .side-panel ul{ list-style:none; margin-top:20px; }
+  .side-panel li{
+    display:flex; justify-content:space-between;
+    padding:12px 0;
+    border-top:1px solid rgba(255,255,255,0.08);
+    font-size:0.88rem;
+  }
+  .side-panel li span.v{ color:var(--cyan); font-family:'JetBrains Mono', monospace; font-size:0.82rem; }
+
+  .programs{ background:var(--carbon-panel); }
+  .prog-grid{
+    margin-top:48px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  @media (max-width:900px){ .prog-grid{grid-template-columns:1fr;} }
+  .prog-card{
+    background:var(--carbon);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:10px;
+    padding:28px;
+    transition:border-color 0.2s;
+  }
+  .prog-card:hover{ border-color:rgba(45,212,191,0.4); }
+  .prog-card .label{ margin-bottom:10px; }
+  .prog-card h3{ font-size:1.1rem; }
+  .prog-card p{ margin-top:10px; font-size:0.9rem; color:var(--fog-dim); }
+
+  .gmb-callout{
+    margin-top:40px;
+    padding:22px 24px;
+    background:var(--carbon);
+    border:1px solid rgba(255,255,255,0.1);
+    border-left:3px solid var(--amber);
+    border-radius:0 6px 6px 0;
+    font-size:0.95rem;
+    color:var(--fog);
+  }
+  .gmb-callout a{ font-weight:600; color:var(--amber); }
+
+  .standards-grid{
+    margin-top:48px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1px;
+    background:rgba(255,255,255,0.08);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  @media (max-width:760px){ .standards-grid{grid-template-columns:1fr;} }
+  .standard-cell{
+    background:var(--carbon);
+    padding:28px 26px;
+  }
+  .standard-cell .label{ margin-bottom:8px; }
+  .standard-cell h3{ font-size:1.05rem; }
+  .standard-cell p{ margin-top:8px; font-size:0.9rem; color:var(--fog-dim); }
+
+  footer{
+    position:relative;
+    padding:60px 24px 40px;
+    background:linear-gradient(180deg, var(--carbon) 0%, #08090B 100%);
+    overflow:hidden;
+  }
+  footer::before{
+    content:"";
+    position:absolute;
+    top:-100px; left:50%;
+    transform:translateX(-50%);
+    width:800px; height:400px;
+    background:radial-gradient(ellipse, rgba(45,212,191,0.12), transparent 70%);
+    pointer-events:none;
+  }
+  .footer-card{
+    position:relative;
+    z-index:1;
+    max-width:1200px;
+    margin:0 auto;
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border-radius:28px;
+    padding:56px;
+  }
+  @media (max-width:700px){ .footer-card{padding:36px 24px;} }
+
+  .footer-top-row{
+    display:grid;
+    grid-template-columns:1.2fr 0.8fr 1fr;
+    gap:50px;
+    padding-bottom:44px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  @media (max-width:900px){ .footer-top-row{grid-template-columns:1fr; gap:36px;} }
+
+  .footer-brand-name{
+    font-family:'JetBrains Mono', monospace;
+    font-size:1.4rem;
+    color:var(--white);
+    margin-bottom:14px;
+  }
+  .footer-bio{ font-size:0.92rem; color:var(--fog-dim); max-width:320px; }
+
+  .social-row-big{ display:flex; gap:16px; margin-top:28px; }
+  .social-row-big a{
+    width:56px; height:56px;
+    border-radius:16px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    display:flex; align-items:center; justify-content:center;
+    transition:all 0.25s ease;
+  }
+  .social-row-big a:hover{
+    background:rgba(45,212,191,0.12);
+    border-color:var(--cyan);
+    transform:translateY(-3px);
+    box-shadow:0 8px 24px -8px rgba(45,212,191,0.5);
+  }
+  .social-row-big svg{ width:26px; height:26px; fill:var(--white); }
+  .social-row-big a:hover svg{ fill:var(--cyan-bright); }
+
+  .footer-col .label{ margin-bottom:16px; display:block; }
+  .footer-col ul{ list-style:none; }
+  .footer-col li{ margin-bottom:12px; font-size:0.92rem; color:var(--fog); }
+  .footer-col a{ color:var(--fog); text-decoration:none; }
+  .footer-col a:hover{ color:var(--cyan); }
+
+  .map-wrap{
+    border-radius:16px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.1);
+  }
+  .map-wrap iframe{ width:100%; height:220px; border:0; display:block; filter:grayscale(0.3) brightness(0.9); }
+
+  .footer-bottom-row{
+    margin-top:36px;
+    padding-top:28px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    font-size:0.78rem;
+    color:var(--fog-dim);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand"><span class="ring"></span> Blue Marlin Dive</div>
+    <nav>
+      <ul>
+        <li><a href="#why">Overview</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#standards">Standards</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero grid-bg">
+  <div class="hero-grid">
+    <div>
+      <div class="label">Advanced Training &middot; PADI 5 Star IDC Center</div>
+      <h1>Technical Diving Indonesia, Trained to <span class="accent">Instructor-Grade</span> Standards</h1>
+      <p class="lead">Blue Marlin Dive extends its PADI 5 Star IDC foundation into technical and nitrox diving, led by experienced Course Directors on Gili Trawangan.</p>
+      <div class="hero-ctas">
+        <a href="#programs" class="btn btn-cyan">View Technical Programs</a>
+        <a href="#contact" class="btn btn-outline">Talk to a Course Director</a>
+      </div>
+    </div>
+
+    <div class="hud">
+      <div class="hud-ring" style="inset:0;"></div>
+      <div class="hud-ring" style="inset:14%;"></div>
+      <div class="hud-readout" style="top:6%; left:2%;">
+        <div class="l">PPO2 Target</div>
+        <div class="v">1.4 ATA</div>
+      </div>
+      <div class="hud-readout" style="bottom:8%; right:0;">
+        <div class="l">Gas Mix</div>
+        <div class="v">EAN32</div>
+      </div>
+      <div class="hud-readout" style="bottom:20%; left:-4%;">
+        <div class="l">Deco Stop</div>
+        <div class="v">5m &middot; 3min</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec-strip">
+    <div class="spec"><div class="label">Rating</div><div class="val">5 Star IDC</div></div>
+    <div class="spec"><div class="label">Led By</div><div class="val">Course Directors</div></div>
+    <div class="spec"><div class="label">Location</div><div class="val">Gili Trawangan</div></div>
+    <div class="spec"><div class="label">Experience</div><div class="val">30+ Years</div></div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="label">Beyond Recreational Limits</div>
+      <h2>Why Train Technical Diving Here</h2>
+      <p class="section-intro">Technical diving demands more precise instruction than recreational courses &mdash; here's what that looks like at Blue Marlin.</p>
+    </div>
+
+    <div class="why-grid">
+      <div>
+        <p>Technical diving Indonesia-wide is often taught as an add-on service. At Blue Marlin, it sits inside a PADI 5 Star IDC Center that has spent over thirty years building instructors, which means technical and nitrox candidates train under staff who understand diving education at every level, not only the technical specialty itself.</p>
+        <p>Programs are led directly by PADI Course Directors, the same professionals responsible for developing new instructors, giving technical candidates access to a depth of teaching experience that's uncommon at smaller operations.</p>
+
+        <div class="link-note">
+          Full technical and nitrox course schedules are maintained on the official <a href="https://bluemarlingilitrawangan.com/" target="_blank" rel="noopener">Blue Marlin Dive Technical Diving Indonesia page</a>.
+        </div>
+
+        <p style="margin-top:24px;">Gili Trawangan's consistent conditions also make it a practical base for technical training, with short boat transfers to sites suited for extended bottom times and staged decompression practice.</p>
+      </div>
+
+      <div class="side-panel">
+        <h3>Technical Program Access</h3>
+        <ul>
+          <li>Instruction Level <span class="v">COURSE DIRECTOR</span></li>
+          <li>Gas Options <span class="v">AIR / NITROX</span></li>
+          <li>Training Base <span class="v">GILI TRAWANGAN</span></li>
+          <li>Class Format <span class="v">SMALL GROUP</span></li>
+          <li>Prerequisite <span class="v">ADVANCED CERT.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="programs" id="programs">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="label">Programs on Offer</div>
+      <h2>Nitrox, Technical, and Specialty Tracks</h2>
+      <p class="section-intro">Structured programs for divers ready to extend their range beyond recreational limits.</p>
+    </div>
+
+    <div class="prog-grid">
+      <div class="prog-card">
+        <div class="label">Entry-Level Technical</div>
+        <h3>Enriched Air Nitrox</h3>
+        <p>Nitrox diving Gili Islands training that extends no-decompression limits using enriched air blends.</p>
+      </div>
+      <div class="prog-card">
+        <div class="label">Technical Track</div>
+        <h3>Tech Diving Gili Trawangan</h3>
+        <p>Structured technical progression covering staged decompression, gas management, and equipment configuration.</p>
+      </div>
+      <div class="prog-card">
+        <div class="label">Instructor-Led</div>
+        <h3>Course Director Mentorship</h3>
+        <p>Direct access to a PADI Course Director for candidates working toward technical instructor ratings.</p>
+      </div>
+    </div>
+
+    <div class="gmb-callout">
+      Want to discuss your technical training plan in person? Find <a href="https://maps.app.goo.gl/dAHiNFGEtGGeJft28" target="_blank" rel="noopener">Blue Marlin Dive &amp; Hotel on Google Maps</a> and visit our Gili Trawangan base.
+    </div>
+  </div>
+</section>
+
+<section id="standards">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="label">Training Standards</div>
+      <h2>Precision Isn't Optional at Depth</h2>
+      <p class="section-intro">Technical diving carries less margin for error, so standards at Blue Marlin are applied without exception.</p>
+    </div>
+
+    <div class="standards-grid">
+      <div class="standard-cell">
+        <div class="label">Equipment</div>
+        <h3>Configuration Checks</h3>
+        <p>Every technical setup is reviewed before entering the water, gas mix included.</p>
+      </div>
+      <div class="standard-cell">
+        <div class="label">Planning</div>
+        <h3>Dive Profile Review</h3>
+        <p>Deco obligations and contingency plans are worked through before every technical dive.</p>
+      </div>
+      <div class="standard-cell">
+        <div class="label">Supervision</div>
+        <h3>Course Director Oversight</h3>
+        <p>Technical candidates train under direct supervision from senior instructional staff.</p>
+      </div>
+      <div class="standard-cell">
+        <div class="label">Progression</div>
+        <h3>Skill-Gated Advancement</h3>
+        <p>Candidates move to the next stage only once foundational skills are consistently demonstrated.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-card">
+    <div class="footer-top-row">
+      <div>
+        <div class="footer-brand-name">Blue Marlin Dive</div>
+        <p class="footer-bio">A PADI 5 Star IDC Center on Gili Trawangan, extending three decades of dive training into technical and nitrox diving across Indonesia.</p>
+
+        <div class="social-row-big">
+          <a href="https://web.facebook.com/BlueMarlinGiliTrawangan" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.5-3h-3V8.8c0-.9.3-1.5 1.7-1.5H16.5V4.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.5H7v3h2.8V21h3.7z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/bluemarlindivegilit/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 8.3a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4zm0 6.1a2.4 2.4 0 1 1 0-4.8 2.4 2.4 0 0 1 0 4.8zM16.9 5.6a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM21.9 7.6c-.1-1.1-.3-1.9-.6-2.6-.3-.7-.7-1.3-1.4-2-.6-.6-1.2-1-2-1.4-.7-.3-1.5-.5-2.6-.6C14.2 1 13.8 1 12 1s-2.2 0-3.3.1c-1.1.1-1.9.3-2.6.6-.7.3-1.3.7-2 1.4-.6.6-1 1.2-1.4 2-.3.7-.5 1.5-.6 2.6C1 8.7 1 9.1 1 11s0 2.2.1 3.3c.1 1.1.3 1.9.6 2.6.3.7.7 1.3 1.4 2 .6.6 1.2 1 2 1.4.7.3 1.5.5 2.6.6C9.8 21 10.2 21 12 21s2.2 0 3.3-.1c1.1-.1 1.9-.3 2.6-.6.7-.3 1.3-.7 2-1.4.6-.6 1-1.2 1.4-2 .3-.7.5-1.5.6-2.6.1-1.1.1-1.5.1-3.3s0-2.2-.1-3.4zm-2 6.5c-.1 1-.2 1.5-.4 1.9-.2.5-.4.8-.8 1.2-.4.4-.7.6-1.2.8-.4.2-.9.3-1.9.4-1 .1-1.4.1-3.2.1s-2.2 0-3.2-.1c-1-.1-1.5-.2-1.9-.4-.5-.2-.8-.4-1.2-.8-.4-.4-.6-.7-.8-1.2-.2-.4-.3-.9-.4-1.9C3 12.9 3 12.5 3 11s0-2.2.1-3.1c.1-1 .2-1.5.4-1.9.2-.5.4-.8.8-1.2.4-.4.7-.6 1.2-.8.4-.2.9-.3 1.9-.4C8.4 3.5 8.8 3.5 10.6 3.5s2.2 0 3.2.1c1 .1 1.5.2 1.9.4.5.2.8.4 1.2.8.4.4.6.7.8 1.2.2.4.3.9.4 1.9.1 1 .1 1.4.1 3.2s0 2.2-.1 3.2z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/user/BlueMarlinMedia" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M23 12s0-3.2-.4-4.6c-.3-.9-1-1.6-1.9-1.8C18.9 5.2 12 5.2 12 5.2s-6.9 0-8.7.4c-.9.2-1.6.9-1.9 1.8C1 8.8 1 12 1 12s0 3.2.4 4.6c.3.9 1 1.6 1.9 1.8 1.8.4 8.7.4 8.7.4s6.9 0 8.7-.4c.9-.2 1.6-.9 1.9-1.8.4-1.4.4-4.6.4-4.6zM9.8 15.3V8.7l5.9 3.3-5.9 3.3z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <span class="label">Contact</span>
+        <ul>
+          <li>Main Beach Road<br>Gili Trawangan, Indonesia</li>
+          <li><a href="tel:+622147850413">+62 (0)821-4785-0413</a></li>
+          <li><a href="mailto:info@bluemarlingilitrawangan.com">info@bluemarlingilitrawangan.com</a></li>
+          <li>Open Daily, 10am &ndash; 10pm</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <span class="label">Find Us</span>
+        <div class="map-wrap">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3947.4689551999572!2d116.04249209999999!3d-8.3554418!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dcdddf8b2116edd%3A0xa63e6556d5cb1a9e!2sBlue%20Marlin%20Dive%20%26%20Hotel%20-%20Gili%20Trawangan!5e0!3m2!1sen!2s!4v1785138455203!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-row">
+      <span>&copy; 2026 Blue Marlin Dive Gili Trawangan. All rights reserved.</span>
+      <span>PADI 5 Star IDC Dive Center &middot; Gili Trawangan, Indonesia</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
